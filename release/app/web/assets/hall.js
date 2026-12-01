@@ -146,17 +146,16 @@ export const RAIL = { y: -0.35, h: 1.05, postEvery: 1.6, grass: 0.35, banner: { 
 // curtain. Walls' items: at = the hall's y on side walls, x on back and front walls, as in WALLS.
 export const PIT = {
   back: -7.4, ceil: 2.92, beamEvery: 2.4,                        // Janno's sketch (1.12.2026): the pit is 7 m deep
-  floor: 0x2f4fb8,
-  rd: { x0: -SIDE, x1: 2.4, y0: -2.9, y1: -0.65, color: 0xc8401c },          // the race director's red carpet
+  floor: 0x2f4fb8, rd: null,                                      // layout from Janno's marked-up plan, 1.12.2026 19:03
+  gaps: [[1.6, 2.5], [8.2, 9.4]],                                 // the pit's back wall: the build room's door, the curtain
   left: { paint: 'white', items: [          // x = -SIDE, the white wall's side
-    { kind: 'panel', at: -1.5, w: 1.0, z: 0.8, h: 0.8, color: 0xc8261c },
+    { kind: 'panel', at: -1.0, w: 1.0, z: 0.8, h: 0.8, color: 0xc8261c },
     { kind: 'window', at: -3.0, w: 1.3, z: 1.1, h: 1.0, view: 'street' },
-    { kind: 'column', at: -4.0, w: 0.5 },
-    { kind: 'notice', at: -4.6, z: 1.1, text: 'Use this table, clean after' },
+    { kind: 'column', at: -4.4, w: 0.5 },
     { kind: 'window', at: -5.8, w: 1.3, z: 1.1, h: 1.0, view: 'street' },
   ] },
   right: { paint: 'white', items: [         // x = 9.5 + SIDE: windows with blinds, trophies, the wire grid
-    { kind: 'aircon', at: -1.4, z: 2.4, w: 0.9 },
+    { kind: 'aircon', at: -1.2, z: 2.4, w: 0.9 },
     { kind: 'window', at: -2.7, w: 1.2, z: 1.2, h: 1.0 },
     { kind: 'trophies', at: -3.4, w: 2.4, z: 1.15 },
     { kind: 'window', at: -4.1, w: 1.2, z: 1.2, h: 1.0 },
@@ -165,72 +164,75 @@ export const PIT = {
   backWall: { paint: 'white', items: [      // y = back, seen from the pit; along = x
     { kind: 'door', at: 2.05, w: 0.9, h: 2.05, color: 'wood', open: true },
     { kind: 'pegboard', at: 3.0, w: 0.7, z: 1.3, h: 0.7 },
-    { kind: 'curtain', at: 7.0, w: 1.4, h: 2.15 },
-    { kind: 'notice', at: 8.9, z: 1.3, text: 'Main Results' },
+    { kind: 'notice', at: 6.0, z: 1.3, text: 'Main Results' },
+    { kind: 'curtain', at: 8.8, w: 1.2, h: 2.15 },
   ] },
   furniture: [
     { kind: 'counter', x0: -SIDE, x1: 9.5 + SIDE, y0: -0.62, y1: -0.36, h: 1.12 },
     { kind: 'planter', x0: -SIDE, x1: 9.5 + SIDE, y0: -0.36, y1: -0.04, h: 0.3 },
-    { kind: 'desk', x0: -SIDE, x1: 1.2, y0: -2.1, y1: -1.0, h: 0.74, color: 0xb0623a, pc: true },
-    { kind: 'screen', x: 1.9, y: -1.0, w: 1.45, h: 0.84, z: 1.25 },
-    { kind: 'table', x0: 0.4, x1: 1.3, y0: -5.8, y1: -3.3, h: 0.76, color: 0xd8431c },        // the red table
-    { kind: 'table', x0: 2.8, x1: 3.75, y0: -6.4, y1: -2.9, h: 0.75, color: 0x55585e },       // grey felt tables
-    { kind: 'table', x0: 4.5, x1: 5.45, y0: -6.4, y1: -2.9, h: 0.75, color: 0xe2e2dc },
-    { kind: 'gantry', x0: 2.6, x1: 3.95, y0: -6.2, y1: -3.1, h: 2.0 },                        // the white frame with lights over them
-    { kind: 'table', x0: 9.0, x1: 9.9, y0: -7.1, y1: -2.2, h: 0.75, color: 0xe2e2dc },        // the long folding tables by the windows
-    { kind: 'table', x0: 6.6, x1: 7.4, y0: -2.3, y1: -1.0, h: 0.75, color: 0xe2e2dc },
-    { kind: 'lockers', x0: 0.55, x1: 1.5, y0: -7.38, y1: -6.9, h: 1.85 },
-    { kind: 'rack', x0: -0.45, x1: 0.45, y0: -7.38, y1: -6.95, h: 1.6 },
-    { kind: 'box', x0: 2.7, x1: 3.2, y0: -7.35, y1: -7.24, h: 1.7, color: 0x151515 },
-    { kind: 'armchair', x: 3.9, y: -6.9, rot: 0 },
+    { kind: 'desk', x0: -0.45, x1: 0.85, y0: -1.37, y1: -0.67, h: 0.74, color: 0xb0623a, pc: true },   // the L-shaped timing desk
+    { kind: 'desk', x0: -0.45, x1: 0.28, y0: -2.4, y1: -1.37, h: 0.74, color: 0xb0623a },
+    { kind: 'screen', x: 1.6, y: -1.07, w: 1.1, h: 0.66, z: 1.25, rot: 24 },                      // the big screen, angled
+    { kind: 'table', x0: 8.28, x1: 8.97, y0: -1.96, y1: -0.67, h: 0.75, color: 0xe2e2dc },
+    { kind: 'table', x0: 9.23, x1: 9.96, y0: -7.28, y1: -2.07, h: 0.75, color: 0xe2e2dc },        // by the windows
+    { kind: 'table', x0: -0.43, x1: 2.02, y0: -4.18, y1: -2.98, h: 0.76, color: 0xd8431c },       // the red table
+    { kind: 'table', x0: -0.43, x1: 2.02, y0: -6.21, y1: -5.0, h: 0.75, color: 0xe2e2dc },
+    { kind: 'table', x0: 3.53, x1: 5.44, y0: -7.28, y1: -2.98, h: 0.75, color: 0x55585e },        // the big felt tables, pushed together
+    { kind: 'gantry', x0: 3.4, x1: 5.57, y0: -7.1, y1: -3.15, h: 2.0 },
+    { kind: 'table', x0: 6.96, x1: 7.63, y0: -4.39, y1: -3.11, h: 0.75, color: 0xe2e2dc },
+    { kind: 'table', x0: 6.67, x1: 7.9, y0: -7.3, y1: -4.6, h: 0.75, color: 0xe2e2dc },
   ],
-  stools: { y: -0.95, x0: 2.9, x1: 9.3, every: 0.8 },
+  stools: { y: -0.95, x0: 2.6, x1: 8.0, every: 0.8 },
   chairs: [
-    ...[-3.4, -4.4, -5.4, -6.2].flatMap((y) => [{ x: 2.5, y, rot: -90, c: 'black' }, { x: 4.1, y, rot: 90, c: 'black' }, { x: 5.75, y, rot: 90, c: 'wood' }]),
-    ...[-2.6, -3.7, -4.8, -5.9, -6.8].map((y) => ({ x: 8.65, y, rot: -90, c: 'black' })),
-    { x: 0.5, y: -1.5, rot: 180, c: 'office' }, { x: 1.4, y: -2.5, rot: 150, c: 'office' },
-    ...[-3.6, -4.5, -5.4].map((y) => ({ x: 1.7, y, rot: 90, c: 'office' })),
-    { x: 7.0, y: -2.7, rot: 0, c: 'wood' },
+    { x: 0.5, y: -1.75, rot: 90, c: 'office' }, { x: 1.2, y: -2.0, rot: 140, c: 'office' },
+    ...[0.1, 0.9, 1.6].flatMap((x) => [{ x, y: -2.6, rot: 180, c: 'office' }, { x, y: -4.55, rot: 0, c: 'black' }, { x, y: -6.6, rot: 0, c: 'black' }]),
+    ...[-3.5, -4.5, -5.5, -6.6].flatMap((y) => [{ x: 3.15, y, rot: -90, c: 'black' }, { x: 5.8, y, rot: 90, c: 'wood' }]),
+    ...[-2.6, -3.6, -4.6, -5.6, -6.6].map((y) => ({ x: 8.85, y, rot: -90, c: 'black' })),
+    { x: 7.3, y: -2.75, rot: 180, c: 'wood' }, { x: 8.0, y: -5.4, rot: 90, c: 'wood' }, { x: 8.0, y: -6.6, rot: 90, c: 'wood' },
   ],
-  bodies: [ { x0: 0.6, y0: -6.4, x1: 5.0, y1: -6.4 }, { x0: 6.3, y0: -1.6, x1: 6.3, y1: -7.0 }, { x0: 7.7, y0: -1.6, x1: 7.7, y1: -7.0 }, { x0: 2.0, y0: -2.3, x1: 8.0, y1: -2.3 } ],
+  bodies: [ { x0: 0.4, y0: -6.6, x1: 5.0, y1: -6.6 }, { x0: 6.3, y0: -1.6, x1: 6.3, y1: -7.0 }, { x0: 8.3, y0: -2.2, x1: 8.3, y1: -7.0 }, { x0: 2.4, y0: -2.3, x1: 8.0, y1: -2.3 } ],
   // the build room (Janno's "building", 4 m wide), the lobby beside it, 7 m deep; the stairs, the way out and the
   // kitchen beyond them
   workshop: {
     x0: -SIDE, x1: 3.5, y0: -14.4, y1: -7.4, ceil: 2.6, floor: 0x2f4fb8,
+    door: [-13.25, -12.35],                                     // into the lobby, near the back
     walls: {
-      left: { paint: 'cream', items: [ { kind: 'window', at: -10.4, w: 1.4, z: 1.1, h: 0.9 }, { kind: 'window', at: -12.6, w: 1.0, z: 1.1, h: 0.9 }, { kind: 'bodies', at: -11.6, w: 4.0, z: 1.45 } ] },
-      back: { paint: 'blue', items: [ { kind: 'bodies', at: 1.1, w: 2.8, z: 1.45 }, { kind: 'whiteboard', at: 3.0, w: 0.7, z: 0.9, h: 1.1 } ] },
-      right: { paint: 'cream', items: [ { kind: 'door', at: -8.4, w: 0.9, h: 2.05, color: 'wood' } ] },
-      front: { paint: 'cream', items: [ { kind: 'door', at: 2.05, w: 0.9, h: 2.05, color: 'wood', open: true }, { kind: 'pegboard', at: 0.6, w: 1.1, z: 0.95, h: 0.6 } ] },
+      left: { paint: 'cream', items: [ { kind: 'window', at: -10.4, w: 1.4, z: 1.1, h: 0.9 }, { kind: 'window', at: -12.6, w: 1.0, z: 1.1, h: 0.9 }, { kind: 'bodies', at: -10.8, w: 6.0, z: 1.45 } ] },
+      back: { paint: 'blue', items: [ { kind: 'bodies', at: 1.3, w: 3.0, z: 1.45 }, { kind: 'whiteboard', at: 3.05, w: 0.7, z: 0.9, h: 1.1 } ] },
+      right: { paint: 'cream', items: [ { kind: 'door', at: -12.8, w: 0.9, h: 2.05, color: 'wood' } ] },
+      front: { paint: 'cream', items: [ { kind: 'door', at: 2.05, w: 0.9, h: 2.05, color: 'wood', open: true }, { kind: 'pegboard', at: 0.8, w: 1.0, z: 0.95, h: 0.6 } ] },
     },
     furniture: [
-      { kind: 'bench', x0: -SIDE, x1: 0.15, y0: -14.3, y1: -9.9, h: 0.86 },
-      { kind: 'bench', x0: -SIDE, x1: 2.6, y0: -14.4, y1: -13.75, h: 0.86 },
-      { kind: 'shelves', x0: 2.9, x1: 3.5, y0: -12.8, y1: -9.6, h: 2.2 },
-      { kind: 'box', x0: 2.6, x1: 3.45, y0: -9.5, y1: -8.95, h: 0.9, color: 0x1d1d1f },
+      { kind: 'bench', x0: -SIDE, x1: 0.05, y0: -13.8, y1: -7.45, h: 0.86 },
+      { kind: 'bench', x0: -SIDE, x1: 3.45, y0: -14.4, y1: -13.8, h: 0.86 },
+      { kind: 'shelves', x0: 2.88, x1: 3.49, y0: -12.1, y1: -7.45, h: 2.2 },
     ],
-    turf: [ { x0: 0.2, x1: 2.0, y0: -13.75, y1: -12.9 } ],
-    chairs: [ { x: 0.7, y: -13.2, rot: 180, c: 'office' }, { x: 1.7, y: -13.1, rot: 180, c: 'office' }, { x: 2.3, y: -12.5, rot: 160, c: 'office' }, { x: 0.9, y: -11.4, rot: 90, c: 'office' }, { x: 1.8, y: -10.8, rot: 20, c: 'office' } ],
+    turf: [],
+    chairs: [ { x: 0.55, y: -9.0, rot: 90, c: 'office' }, { x: 0.55, y: -10.5, rot: 90, c: 'office' }, { x: 0.55, y: -12.0, rot: 90, c: 'office' }, { x: 1.3, y: -13.3, rot: 180, c: 'office' }, { x: 2.4, y: -13.3, rot: 180, c: 'office' } ],
   },
   lobby: {
     x0: 3.5, x1: 9.5 + SIDE, y0: -14.4, y1: -7.4, ceil: 2.75, floor: 0x16171a,
+    // a closed room in its corner by the pit and the build room (Janno's dark block), its door into the lobby
+    block: { x0: 3.5, x1: 8.18, y0: -12.1, y1: -7.4, door: 4.4,
+      faces: { south: [ { kind: 'door', at: 4.4, w: 0.85, h: 2.05, color: 'white', wc: true }, { kind: 'shoes', at: 6.4, w: 1.0 }, { kind: 'clubLogo', at: 6.6, z: 1.75 } ],
+               east: [ { kind: 'results', at: -8.8, w: 1.6, z: 1.2 }, { kind: 'posters', at: -8.8, w: 1.6 }, { kind: 'art', at: -10.6, z: 1.2 } ] } },
     walls: {
-      left: { paint: 'white', items: [ { kind: 'door', at: -8.4, w: 0.9, h: 2.05, color: 'wood' }, { kind: 'art', at: -9.7, z: 1.2 } ] },
-      back: { paint: 'white', items: [ { kind: 'door', at: 4.0, w: 0.85, h: 2.05, color: 'white', wc: true }, { kind: 'shoes', at: 5.05, w: 1.0 }, { kind: 'clubLogo', at: 5.3, z: 1.75 }, { kind: 'door', at: 6.9, w: 0.95, h: 2.05, color: 'white' }, { kind: 'kitchen', at: 8.8, w: 1.9, h: 2.1 } ] },
-      right: { paint: 'white', items: [ { kind: 'shop', at: -9.0, w: 3.0 }, { kind: 'pegboard', at: -11.3, w: 1.5, z: 0.9, h: 1.2 }, { kind: 'aircon', at: -13.2, z: 2.35, w: 0.9 } ] },
-      front: { paint: 'white', items: [ { kind: 'curtain', at: 7.0, w: 1.4, h: 2.15 }, { kind: 'results', at: 5.2, w: 1.6, z: 1.2 }, { kind: 'posters', at: 5.2, w: 1.6 } ] },
+      left: { paint: 'white', items: [ { kind: 'door', at: -12.8, w: 0.9, h: 2.05, color: 'wood' } ] },
+      back: { paint: 'white', items: [ { kind: 'door', at: 4.75, w: 0.95, h: 2.05, color: 'white' }, { kind: 'kitchen', at: 9.0, w: 1.6, h: 2.1 } ] },
+      right: { paint: 'white', items: [ { kind: 'shop', at: -8.7, w: 2.4 }, { kind: 'pegboard', at: -11.4, w: 1.5, z: 0.9, h: 1.2 }, { kind: 'aircon', at: -13.6, z: 2.35, w: 0.9 } ] },
+      front: { paint: 'white', items: [ { kind: 'curtain', at: 8.8, w: 1.2, h: 2.15 } ] },
     },
     furniture: [
-      { kind: 'sofa', x0: 9.3, x1: 10.0, y0: -13.9, y1: -12.2, color: 0xe8d9b5 },
-      { kind: 'sofa', x0: 9.3, x1: 10.0, y0: -12.0, y1: -10.5, color: 0x6e4a36 },
-      { kind: 'bartable', x: 7.9, y: -8.2 },
-      { kind: 'ottoman', x: 4.3, y: -8.6 },
+      { kind: 'sofa', x0: 9.3, x1: 10.0, y0: -12.2, y1: -10.5, color: 0x6e4a36 },
+      { kind: 'sofa', x0: 9.3, x1: 10.0, y0: -13.9, y1: -12.4, color: 0xe8d9b5 },
+      { kind: 'bartable', x: 9.1, y: -8.3 },
+      { kind: 'ottoman', x: 8.6, y: -9.6 },
       { kind: 'coatrack', x: 6.0, y: -13.6 },
-      { kind: 'bookcase', x0: 3.55, x1: 3.95, y0: -10.4, y1: -10.0, h: 1.4 },
     ],
-    turf: [ { x0: 3.5, x1: 4.6, y0: -14.4, y1: -7.4 } ],
-    stools: [ { x: 7.3, y: -8.6 }, { x: 8.4, y: -8.8 } ],
+    turf: [ { x0: 3.52, x1: 4.6, y0: -14.35, y1: -12.1 } ],
+    stools: [ { x: 8.6, y: -8.6 }, { x: 9.5, y: -8.9 } ],
   },
+  beyond: { y0: -16.9, rooms: [ { name: 'STAIRS', x0: -SIDE, x1: 3.5 }, { name: 'WAY OUT', x0: 3.5, x1: 5.57 }, { name: 'KITCHEN', x0: 5.57, x1: 9.5 + SIDE } ] },
 };
 
 /** What a quad bumps into behind the rail when the rooms are on (the sim): boxes {x0, x1, y0, y1, z0, z1} in metres.
@@ -241,12 +243,14 @@ export function pitSolids() {
   const add = (x0, x1, y0, y1, z0, z1) => { if (z1 - z0 > 0.02) out.push({ x0: Math.min(x0, x1), x1: Math.max(x0, x1), y0: Math.min(y0, y1), y1: Math.max(y0, y1), z0, z1 }); };
   add(-SIDE, xr, 25.6, 25.85, 0, CEIL.middle + 0.1);                                   // the black end wall
   // the pit's back wall with the build room's door and the curtain
-  const gaps = [[1.6, 2.5], [6.3, 7.7]]; let x = -SIDE;
+  const gaps = P.gaps; let x = -SIDE;
   for (const [g0, g1] of gaps) { add(x, g0, W.y0, W.y1, 0, P.ceil); add(g0, g1, W.y0, W.y1, 2.1, P.ceil); x = g1; }
   add(x, xr, W.y0, W.y1, 0, P.ceil);
   // the wall between the build room and the lobby, its door
   const R = P.workshop, L = P.lobby;
-  add(R.x1 - 0.05, R.x1 + 0.05, R.y0, -8.85, 0, P.ceil); add(R.x1 - 0.05, R.x1 + 0.05, -7.95, R.y1, 0, P.ceil); add(R.x1 - 0.05, R.x1 + 0.05, -8.85, -7.95, 2.05, P.ceil);
+  const [d0, d1] = R.door;
+  add(R.x1 - 0.05, R.x1 + 0.05, R.y0, d0, 0, P.ceil); add(R.x1 - 0.05, R.x1 + 0.05, d1, R.y1, 0, P.ceil); add(R.x1 - 0.05, R.x1 + 0.05, d0, d1, 2.05, P.ceil);
+  if (L.block) add(L.block.x0, L.block.x1, L.block.y0, L.block.y1, 0, P.ceil);   // the closed room
   add(R.x0, R.x1, R.y0, R.y1, R.ceil, P.ceil + 0.1); add(L.x0, L.x1, L.y0, L.y1, L.ceil, P.ceil + 0.1);   // their lower ceilings
   for (let y = RAIL.y - 1.2; y > P.back; y -= P.beamEvery) add(-SIDE, xr, y - 0.15, y + 0.15, P.ceil - 0.28, P.ceil);
   for (const f of [...P.furniture, ...R.furniture, ...L.furniture]) {
@@ -254,7 +258,7 @@ export function pitSolids() {
     if (k === 'table' || k === 'desk') add(f.x0, f.x1, f.y0, f.y1, f.h - 0.04, f.h);
     else if (k === 'counter') add(f.x0, f.x1, f.y0 - 0.02, f.y1 + 0.3, 0, f.h);        // the counter and the rail under it
     else if (k === 'gantry') { add(f.x0 - 0.05, f.x1 + 0.05, f.y0 - 0.05, f.y1 + 0.05, f.h, f.h + 0.25); for (const gx of [f.x0, f.x1]) for (const gy of [f.y0, f.y1]) add(gx - 0.05, gx + 0.05, gy - 0.05, gy + 0.05, 0, f.h); }
-    else if (k === 'screen') add(f.x - f.w / 2, f.x + f.w / 2, f.y - 0.05, f.y + 0.03, f.z, f.z + f.h);
+    else if (k === 'screen') add(f.x - f.w / 2, f.x + f.w / 2, f.y - 0.25, f.y + 0.25, f.z, f.z + f.h);
     else if (k === 'armchair') add(f.x - 0.4, f.x + 0.4, f.y - 0.35, f.y + 0.35, 0, 0.75);
     else if (k === 'bench') add(f.x0, f.x1, f.y0, f.y1, f.h - 0.04, f.h);
     else if (k === 'sofa') add(f.x0, f.x1, f.y0, f.y1, 0, 0.75);

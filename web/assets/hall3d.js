@@ -440,7 +440,7 @@ function buildPit(scene, lam, flat, layer) {
   // --- floors and ceilings ---
   const pitL = RAIL.y - P.back;
   flat(W, pitL, HALL.w / 2, (RAIL.y + P.back) / 2, 0.004, P.floor, layer(1));
-  flat(P.rd.x1 - P.rd.x0, P.rd.y1 - P.rd.y0, (P.rd.x0 + P.rd.x1) / 2, (P.rd.y0 + P.rd.y1) / 2, 0.008, P.rd.color, layer(2));
+  if (P.rd) flat(P.rd.x1 - P.rd.x0, P.rd.y1 - P.rd.y0, (P.rd.x0 + P.rd.x1) / 2, (P.rd.y0 + P.rd.y1) / 2, 0.008, P.rd.color, layer(2));
   ceiling(-SIDE, xr, P.back, RAIL.y, P.ceil);
   for (let y = RAIL.y - 1.2; y > P.back; y -= P.beamEvery) box(-SIDE, xr, y - 0.15, y + 0.15, P.ceil - 0.28, 0.28, 0xd9d7d0);
   // the gable over the rail, where the hall's raised middle meets the pit's flat ceiling
@@ -458,13 +458,14 @@ function buildPit(scene, lam, flat, layer) {
     else if (f.kind === 'desk') { table(f); if (f.pc) { box(f.x0 + 0.3, f.x0 + 0.85, f.y0 + 0.1, f.y0 + 0.14, f.h, 0.36, 0x111111); box(f.x0 + 0.1, f.x0 + 0.3, f.y0 + 0.2, f.y0 + 0.6, 0, 0.45, 0x1c1c1c); } }
     else if (f.kind === 'screen') {   // the big screen on its stand, facing the pit; its picture: tgiFlyDay's heat board
       box(f.x - 0.03, f.x + 0.03, f.y - 0.03, f.y + 0.03, 0, f.z, 0x2b2b2b); box(f.x - 0.35, f.x + 0.35, f.y - 0.25, f.y + 0.25, 0, 0.03, 0x2b2b2b);
-      box(f.x - f.w / 2, f.x + f.w / 2, f.y - 0.04, f.y + 0.02, f.z, f.h, 0x0b0b0b);
+      { const sg = group(f.x, f.y, f.rot || 0); part(sg, f.w, f.h, 0.06, 0, f.z + f.h / 2, 0.01, lam(0x0b0b0b)); }
       const c = document.createElement('canvas'); c.width = 290; c.height = 168; const g = c.getContext('2d');
       g.fillStyle = '#000'; g.fillRect(0, 0, 290, 168); g.fillStyle = '#ff6b00'; g.fillRect(0, 0, 290, 26); g.fillStyle = '#000'; g.font = '900 18px Impact, sans-serif'; g.fillText('HEAT 3', 10, 20);
       for (let i = 0; i < 4; i++) { g.fillStyle = '#1a1a1a'; g.fillRect(10 + i * 70, 40, 62, 90); g.fillStyle = ['#ff3b30', '#22c55e', '#3b82f6', '#f4c620'][i]; g.fillRect(10 + i * 70, 40, 62, 8); g.fillStyle = '#fff'; g.fillRect(18 + i * 70, 112, 46, 8); }
       g.fillStyle = '#22c55e'; g.font = '900 22px Impact, sans-serif'; g.fillText('1:24', 120, 160);
       const s = new THREE.Mesh(new THREE.PlaneGeometry(f.w - 0.06, f.h - 0.06), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c) }));
-      s.position.copy(V(f.x, f.y - 0.045, f.z + f.h / 2)); s.lookAt(V(f.x, f.y - 5, f.z + f.h / 2)); scene.add(s);
+      const a = (f.rot || 0) * Math.PI / 180, dx = -Math.sin(a), dy = -Math.cos(a);   // facing the pit, turned by rot
+      s.position.copy(V(f.x + dx * 0.045, f.y + dy * 0.045, f.z + f.h / 2)); s.lookAt(V(f.x + dx * 5, f.y + dy * 5, f.z + f.h / 2)); scene.add(s);
     }
     else if (f.kind === 'gantry') {   // a white frame over the tables with a strip of light and boxes on top
       for (const x of [f.x0, f.x1]) for (const y of [f.y0, f.y1]) box(x - 0.05, x + 0.05, y - 0.05, y + 0.05, 0, f.h, 0xf0f0ec);
@@ -499,6 +500,12 @@ function buildPit(scene, lam, flat, layer) {
     wall(R.walls.right, R.x1, R.y0, R.x1, R.y1, R.ceil, cx, cy);
     wall(R.walls.back, R.x0, R.y0, R.x1, R.y0, R.ceil, cx, cy);
     wall(R.walls.front, R.x0, R.y1, R.x1, R.y1, R.ceil, cx, cy);
+    if (R.block) {   // a closed room standing in the lobby: a box to the ceiling, its faces as wall pictures
+      const B = R.block, mx = (B.x0 + B.x1) / 2, my = (B.y0 + B.y1) / 2;
+      box(B.x0 + 0.01, B.x1 - 0.01, B.y0 + 0.01, B.y1 - 0.01, 0, R.ceil, 0xe9e6df);
+      wall({ paint: 'white', items: B.faces.south || [] }, B.x0, B.y0 - 0.012, B.x1, B.y0 - 0.012, R.ceil, mx, B.y0 - 5);
+      wall({ paint: 'white', items: B.faces.east || [] }, B.x1 + 0.012, B.y0, B.x1 + 0.012, B.y1, R.ceil, B.x1 + 5, my);
+    }
     for (const f of R.furniture) {
       if (f.kind === 'bench') { box(f.x0, f.x1, f.y0, f.y1, f.h - 0.04, 0.04, 0xa87a48); box(f.x0 + 0.02, f.x1 - 0.02, f.y0 + 0.02, f.y1 - 0.02, f.h - 0.01, 0.012, 0x3a3d44); box(f.x0 + 0.1, f.x0 + 0.5, f.y0 + 0.1, f.y0 + 0.6, 0, 0.7, 0xc49a62); }
       else if (f.kind === 'shelves') { for (const x of [f.x0, f.x1]) box(x - 0.02, x + 0.02, f.y0, f.y1, 0, f.h, 0x9aa0a6); for (let z = 0.25; z < f.h; z += 0.38) { box(f.x0, f.x1, f.y0, f.y1, z, 0.03, 0x2e7a4e); for (let y = f.y0 + 0.15; y < f.y1 - 0.3; y += 0.45) box(f.x0 + 0.08, f.x1 - 0.08, y, y + 0.32, z + 0.03, 0.24, [0xc8a878, 0xdadde0, 0x2b2b2b, 0xb84040][Math.round(y * 7 + z * 3) % 4]); } }
