@@ -474,7 +474,7 @@ function tidy(dir, keep) {
 }
 
 // server/version.ts
-var VERSION = true ? "2026.11.28-1954" : "dev";
+var VERSION = true ? "2026.12.01-1808" : "dev";
 
 // server/types.ts
 var DEFAULT_CONFIG = {
@@ -3738,6 +3738,116 @@ var PROPS = [
   // the steps up in the far corner on the orange side
   { name: "stairs", kind: "stairs", x0: 8.4, x1: 9.5 + SIDE, y0: 24, y1: 25.6, color: "black", h: 0.75, steps: 4 }
 ];
+var PIT = {
+  back: -7.4,
+  ceil: 2.92,
+  beamEvery: 2.4,
+  // Janno's sketch (1.12.2026): the pit is 7 m deep
+  floor: 3100600,
+  rd: { x0: -SIDE, x1: 2.4, y0: -2.9, y1: -0.65, color: 13123612 },
+  // the race director's red carpet
+  left: { paint: "white", items: [
+    // x = -SIDE, the white wall's side
+    { kind: "panel", at: -1.5, w: 1, z: 0.8, h: 0.8, color: 13116956 },
+    { kind: "window", at: -3, w: 1.3, z: 1.1, h: 1, view: "street" },
+    { kind: "column", at: -4, w: 0.5 },
+    { kind: "notice", at: -4.6, z: 1.1, text: "Use this table, clean after" },
+    { kind: "window", at: -5.8, w: 1.3, z: 1.1, h: 1, view: "street" }
+  ] },
+  right: { paint: "white", items: [
+    // x = 9.5 + SIDE: windows with blinds, trophies, the wire grid
+    { kind: "aircon", at: -1.4, z: 2.4, w: 0.9 },
+    { kind: "window", at: -2.7, w: 1.2, z: 1.2, h: 1 },
+    { kind: "trophies", at: -3.4, w: 2.4, z: 1.15 },
+    { kind: "window", at: -4.1, w: 1.2, z: 1.2, h: 1 },
+    { kind: "grid", at: -5.9, w: 1.6, z: 0.95, h: 1.4 }
+  ] },
+  backWall: { paint: "white", items: [
+    // y = back, seen from the pit; along = x
+    { kind: "door", at: 2.05, w: 0.9, h: 2.05, color: "wood", open: true },
+    { kind: "pegboard", at: 3, w: 0.7, z: 1.3, h: 0.7 },
+    { kind: "curtain", at: 7, w: 1.4, h: 2.15 },
+    { kind: "notice", at: 8.9, z: 1.3, text: "Main Results" }
+  ] },
+  furniture: [
+    { kind: "counter", x0: -SIDE, x1: 9.5 + SIDE, y0: -0.62, y1: -0.36, h: 1.12 },
+    { kind: "planter", x0: -SIDE, x1: 9.5 + SIDE, y0: -0.36, y1: -0.04, h: 0.3 },
+    { kind: "desk", x0: -SIDE, x1: 1.2, y0: -2.1, y1: -1, h: 0.74, color: 11559482, pc: true },
+    { kind: "screen", x: 1.9, y: -1, w: 1.45, h: 0.84, z: 1.25 },
+    { kind: "table", x0: 0.4, x1: 1.3, y0: -5.8, y1: -3.3, h: 0.76, color: 14172956 },
+    // the red table
+    { kind: "table", x0: 2.8, x1: 3.75, y0: -6.4, y1: -2.9, h: 0.75, color: 5593182 },
+    // grey felt tables
+    { kind: "table", x0: 4.5, x1: 5.45, y0: -6.4, y1: -2.9, h: 0.75, color: 14869212 },
+    { kind: "gantry", x0: 2.6, x1: 3.95, y0: -6.2, y1: -3.1, h: 2 },
+    // the white frame with lights over them
+    { kind: "table", x0: 9, x1: 9.9, y0: -7.1, y1: -2.2, h: 0.75, color: 14869212 },
+    // the long folding tables by the windows
+    { kind: "table", x0: 6.6, x1: 7.4, y0: -2.3, y1: -1, h: 0.75, color: 14869212 },
+    { kind: "lockers", x0: 0.55, x1: 1.5, y0: -7.38, y1: -6.9, h: 1.85 },
+    { kind: "rack", x0: -0.45, x1: 0.45, y0: -7.38, y1: -6.95, h: 1.6 },
+    { kind: "box", x0: 2.7, x1: 3.2, y0: -7.35, y1: -7.24, h: 1.7, color: 1381653 },
+    { kind: "armchair", x: 3.9, y: -6.9, rot: 0 }
+  ],
+  stools: { y: -0.95, x0: 2.9, x1: 9.3, every: 0.8 },
+  chairs: [
+    ...[-3.4, -4.4, -5.4, -6.2].flatMap((y) => [{ x: 2.5, y, rot: -90, c: "black" }, { x: 4.1, y, rot: 90, c: "black" }, { x: 5.75, y, rot: 90, c: "wood" }]),
+    ...[-2.6, -3.7, -4.8, -5.9, -6.8].map((y) => ({ x: 8.65, y, rot: -90, c: "black" })),
+    { x: 0.5, y: -1.5, rot: 180, c: "office" },
+    { x: 1.4, y: -2.5, rot: 150, c: "office" },
+    ...[-3.6, -4.5, -5.4].map((y) => ({ x: 1.7, y, rot: 90, c: "office" })),
+    { x: 7, y: -2.7, rot: 0, c: "wood" }
+  ],
+  bodies: [{ x0: 0.6, y0: -6.4, x1: 5, y1: -6.4 }, { x0: 6.3, y0: -1.6, x1: 6.3, y1: -7 }, { x0: 7.7, y0: -1.6, x1: 7.7, y1: -7 }, { x0: 2, y0: -2.3, x1: 8, y1: -2.3 }],
+  // the build room (Janno's "building", 4 m wide), the lobby beside it, 7 m deep; the stairs, the way out and the
+  // kitchen beyond them
+  workshop: {
+    x0: -SIDE,
+    x1: 3.5,
+    y0: -14.4,
+    y1: -7.4,
+    ceil: 2.6,
+    floor: 3100600,
+    walls: {
+      left: { paint: "cream", items: [{ kind: "window", at: -10.4, w: 1.4, z: 1.1, h: 0.9 }, { kind: "window", at: -12.6, w: 1, z: 1.1, h: 0.9 }, { kind: "bodies", at: -11.6, w: 4, z: 1.45 }] },
+      back: { paint: "blue", items: [{ kind: "bodies", at: 1.1, w: 2.8, z: 1.45 }, { kind: "whiteboard", at: 3, w: 0.7, z: 0.9, h: 1.1 }] },
+      right: { paint: "cream", items: [{ kind: "door", at: -8.4, w: 0.9, h: 2.05, color: "wood" }] },
+      front: { paint: "cream", items: [{ kind: "door", at: 2.05, w: 0.9, h: 2.05, color: "wood", open: true }, { kind: "pegboard", at: 0.6, w: 1.1, z: 0.95, h: 0.6 }] }
+    },
+    furniture: [
+      { kind: "bench", x0: -SIDE, x1: 0.15, y0: -14.3, y1: -9.9, h: 0.86 },
+      { kind: "bench", x0: -SIDE, x1: 2.6, y0: -14.4, y1: -13.75, h: 0.86 },
+      { kind: "shelves", x0: 2.9, x1: 3.5, y0: -12.8, y1: -9.6, h: 2.2 },
+      { kind: "box", x0: 2.6, x1: 3.45, y0: -9.5, y1: -8.95, h: 0.9, color: 1907999 }
+    ],
+    turf: [{ x0: 0.2, x1: 2, y0: -13.75, y1: -12.9 }],
+    chairs: [{ x: 0.7, y: -13.2, rot: 180, c: "office" }, { x: 1.7, y: -13.1, rot: 180, c: "office" }, { x: 2.3, y: -12.5, rot: 160, c: "office" }, { x: 0.9, y: -11.4, rot: 90, c: "office" }, { x: 1.8, y: -10.8, rot: 20, c: "office" }]
+  },
+  lobby: {
+    x0: 3.5,
+    x1: 9.5 + SIDE,
+    y0: -14.4,
+    y1: -7.4,
+    ceil: 2.75,
+    floor: 1447706,
+    walls: {
+      left: { paint: "white", items: [{ kind: "door", at: -8.4, w: 0.9, h: 2.05, color: "wood" }, { kind: "art", at: -9.7, z: 1.2 }] },
+      back: { paint: "white", items: [{ kind: "door", at: 4, w: 0.85, h: 2.05, color: "white", wc: true }, { kind: "shoes", at: 5.05, w: 1 }, { kind: "clubLogo", at: 5.3, z: 1.75 }, { kind: "door", at: 6.9, w: 0.95, h: 2.05, color: "white" }, { kind: "kitchen", at: 8.8, w: 1.9, h: 2.1 }] },
+      right: { paint: "white", items: [{ kind: "shop", at: -9, w: 3 }, { kind: "pegboard", at: -11.3, w: 1.5, z: 0.9, h: 1.2 }, { kind: "aircon", at: -13.2, z: 2.35, w: 0.9 }] },
+      front: { paint: "white", items: [{ kind: "curtain", at: 7, w: 1.4, h: 2.15 }, { kind: "results", at: 5.2, w: 1.6, z: 1.2 }, { kind: "posters", at: 5.2, w: 1.6 }] }
+    },
+    furniture: [
+      { kind: "sofa", x0: 9.3, x1: 10, y0: -13.9, y1: -12.2, color: 15260085 },
+      { kind: "sofa", x0: 9.3, x1: 10, y0: -12, y1: -10.5, color: 7227958 },
+      { kind: "bartable", x: 7.9, y: -8.2 },
+      { kind: "ottoman", x: 4.3, y: -8.6 },
+      { kind: "coatrack", x: 6, y: -13.6 },
+      { kind: "bookcase", x0: 3.55, x1: 3.95, y0: -10.4, y1: -10, h: 1.4 }
+    ],
+    turf: [{ x0: 3.5, x1: 4.6, y0: -14.4, y1: -7.4 }],
+    stools: [{ x: 7.3, y: -8.6 }, { x: 8.4, y: -8.8 }]
+  }
+};
 function floorAt(x, y) {
   let h = 0;
   for (const pr of PROPS) {

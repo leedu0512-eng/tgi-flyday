@@ -274,7 +274,7 @@ if (track) { $('code').textContent = code(saved.seed >>> 0); document.title = `$
 else if (!PLAN_ONLY) $('stage').insertAdjacentHTML('beforeend', `<div class="msg">${w('No track to show yet.')}</div>`);
 drawPlan();
 if (!PLAN_ONLY) { draw3d(); setView('orbit'); }
-window.__tv = { ready: !!track, three };
+window.__tv = { ready: !!track, three, look: (f, t) => { if (!three) return; three.controls.maxDistance = 200; three.controls.minDistance = 0.01; three.controls.maxPolarAngle = Math.PI; three.camera.position.copy(V(...f)); three.controls.target.copy(V(...t)); three.controls.update(); } };   // for the smoke test and screenshots
 </script>
 </body>
 </html>
