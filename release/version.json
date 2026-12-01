@@ -1,9 +1,9 @@
 {
- "version": "2026.12.01-1907",
+ "version": "2026.12.01-1912",
  "files": [
   {
    "path": "flyday.cjs",
-   "sha256": "7abf2c610d7fa10ed0d2e914ea62a5123979128a56251603fee47ed02f032b96"
+   "sha256": "f07005b53cc5d5fc8bdac96b64892f5461c46312b28bb115f8540486e5852c4d"
   },
   {
    "path": "web/ar.html",
@@ -71,7 +71,7 @@
   },
   {
    "path": "web/assets/hall.js",
-   "sha256": "34324ce0d4faa9ca421508802223053afae864e361e6a6c0f8a5b94b00651718"
+   "sha256": "3b97d1f452601ca33b2d92565ab1e1f0548a713d5159e1b81aed76cf228bf8af"
   },
   {
    "path": "web/assets/hall3d.js",

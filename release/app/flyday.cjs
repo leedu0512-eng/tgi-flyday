@@ -474,7 +474,7 @@ function tidy(dir, keep) {
 }
 
 // server/version.ts
-var VERSION = true ? "2026.12.01-1907" : "dev";
+var VERSION = true ? "2026.12.01-1912" : "dev";
 
 // server/types.ts
 var DEFAULT_CONFIG = {
@@ -3773,9 +3773,9 @@ var PIT = {
   furniture: [
     { kind: "counter", x0: -SIDE, x1: 9.5 + SIDE, y0: -0.62, y1: -0.36, h: 1.12 },
     { kind: "planter", x0: -SIDE, x1: 9.5 + SIDE, y0: -0.36, y1: -0.04, h: 0.3 },
-    { kind: "desk", x0: -0.45, x1: 0.85, y0: -1.37, y1: -0.67, h: 0.74, color: 11559482, pc: true },
-    // the L-shaped timing desk
-    { kind: "desk", x0: -0.45, x1: 0.28, y0: -2.4, y1: -1.37, h: 0.74, color: 11559482 },
+    { kind: "desk", x0: -0.45, x1: 0.85, y0: -1.37, y1: -0.67, h: 0.74, color: 11026474, pc: true },
+    // the L-shaped timing desk, reddish
+    { kind: "desk", x0: -0.45, x1: 0.28, y0: -2.4, y1: -1.37, h: 0.74, color: 11026474 },
     { kind: "screen", x: 1.6, y: -1.07, w: 1.1, h: 0.66, z: 1.25, rot: 24 },
     // the big screen, angled
     { kind: "table", x0: 8.28, x1: 8.97, y0: -1.96, y1: -0.67, h: 0.75, color: 14869212 },
@@ -3783,18 +3783,22 @@ var PIT = {
     // by the windows
     { kind: "table", x0: -0.43, x1: 2.02, y0: -4.18, y1: -2.98, h: 0.76, color: 14172956 },
     // the red table
-    { kind: "table", x0: -0.43, x1: 2.02, y0: -6.21, y1: -5, h: 0.75, color: 14869212 },
-    { kind: "table", x0: 3.53, x1: 5.44, y0: -7.28, y1: -2.98, h: 0.75, color: 5593182 },
-    // the big felt tables, pushed together
+    { kind: "table", x0: -0.43, x1: 2.02, y0: -6.21, y1: -5, h: 0.75, color: 5593182 },
+    // covered in felt
+    { kind: "table", x0: 3.53, x1: 5.44, y0: -7.28, y1: -2.98, h: 0.75, color: 14869212 },
+    // the big white tables, pushed together
     { kind: "gantry", x0: 3.4, x1: 5.57, y0: -7.1, y1: -3.15, h: 2 },
     { kind: "table", x0: 6.96, x1: 7.63, y0: -4.39, y1: -3.11, h: 0.75, color: 14869212 },
-    { kind: "table", x0: 6.67, x1: 7.9, y0: -7.3, y1: -4.6, h: 0.75, color: 14869212 }
+    { kind: "table", x0: 6.67, x1: 7.9, y0: -7.3, y1: -4.6, h: 0.75, color: 5593182 },
+    // covered in felt
+    { kind: "lockers", x0: 0.55, x1: 1.5, y0: -7.38, y1: -6.9, h: 1.85 },
+    { kind: "rack", x0: -0.45, x1: 0.45, y0: -7.38, y1: -6.95, h: 1.6 }
   ],
   stools: { y: -0.95, x0: 2.6, x1: 8, every: 0.8 },
   chairs: [
     { x: 0.5, y: -1.75, rot: 90, c: "office" },
     { x: 1.2, y: -2, rot: 140, c: "office" },
-    ...[0.1, 0.9, 1.6].flatMap((x) => [{ x, y: -2.6, rot: 180, c: "office" }, { x, y: -4.55, rot: 0, c: "black" }, { x, y: -6.6, rot: 0, c: "black" }]),
+    ...[0.1, 0.9, 1.6].flatMap((x) => [{ x, y: -2.6, rot: 180, c: "office" }, { x, y: -4.55, rot: 0, c: "black" }, { x, y: -6.5, rot: 0, c: "black" }]),
     ...[-3.5, -4.5, -5.5, -6.6].flatMap((y) => [{ x: 3.15, y, rot: -90, c: "black" }, { x: 5.8, y, rot: 90, c: "wood" }]),
     ...[-2.6, -3.6, -4.6, -5.6, -6.6].map((y) => ({ x: 8.85, y, rot: -90, c: "black" })),
     { x: 7.3, y: -2.75, rot: 180, c: "wood" },
@@ -3834,7 +3838,7 @@ var PIT = {
     y1: -7.4,
     ceil: 2.75,
     floor: 1447706,
-    // a closed room in its corner by the pit and the build room (Janno's dark block), its door into the lobby
+    // the WC and the lift shaft in its corner by the pit and the build room (Janno: nobody goes in), a closed block
     block: {
       x0: 3.5,
       x1: 8.18,
