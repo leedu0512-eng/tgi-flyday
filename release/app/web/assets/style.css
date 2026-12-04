@@ -919,7 +919,7 @@ body.embedded .kiosk .club-toggle { font-size: 20px; padding: 12px 16px; }
 .club-row [data-f="broken"] { min-width: 92px; }
 
 /* RD console: drag and drop (heat board slots, club quads). */
-.slot { grid-template-columns: 74px 1fr 18px; }
+.slot { grid-template-columns: 74px 1fr 22px; }
 .slot .grip { width: 18px; height: 30px; cursor: grab; border-radius: 4px; opacity: .55;
   background-image: radial-gradient(circle, var(--muted) 1.6px, transparent 1.8px); background-size: 8px 8px; background-position: 1px 3px; }
 .slot .grip:hover { opacity: 1; background-color: var(--line); }
@@ -932,13 +932,19 @@ body.dragging .slot, body.dragging .club-row:not(.broken), body.dragging .club-o
 .club-own { padding: 14px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); text-align: center; font-size: 14px; }
 .slot.club select:disabled { opacity: 1; cursor: not-allowed; }
 .slot.club .input:disabled { color: var(--text); background: var(--panel-2); }
-.slot .club-mark { width: 18px; height: 18px; border-radius: 4px; background: var(--accent);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6'%3E%3Ccircle cx='5.5' cy='5.5' r='3'/%3E%3Ccircle cx='18.5' cy='5.5' r='3'/%3E%3Ccircle cx='5.5' cy='18.5' r='3'/%3E%3Ccircle cx='18.5' cy='18.5' r='3'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6'%3E%3Ccircle cx='5.5' cy='5.5' r='3'/%3E%3Ccircle cx='18.5' cy='5.5' r='3'/%3E%3Ccircle cx='5.5' cy='18.5' r='3'/%3E%3Ccircle cx='18.5' cy='18.5' r='3'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E") center / contain no-repeat; }
+.slot .club-mark { --qc: var(--accent); --qn: #000; position: relative; display: inline-grid; place-items: center; width: 22px; height: 22px; }
+.slot .club-mark::before, .club-q::before { content: ""; position: absolute; inset: 0; background: var(--qc);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6'%3E%3Ccircle cx='5.5' cy='5.5' r='3'/%3E%3Ccircle cx='18.5' cy='5.5' r='3'/%3E%3Ccircle cx='5.5' cy='18.5' r='3'/%3E%3Ccircle cx='18.5' cy='18.5' r='3'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6'%3E%3Ccircle cx='5.5' cy='5.5' r='3'/%3E%3Ccircle cx='18.5' cy='5.5' r='3'/%3E%3Ccircle cx='5.5' cy='18.5' r='3'/%3E%3Ccircle cx='18.5' cy='18.5' r='3'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* The club quad's number on the quad's body (Janno 04.12.2026). */
+.slot .club-mark b, .club-q b { position: relative; display: grid; place-items: center; min-width: 1.3em; height: 1.3em; padding: 0 .14em; border-radius: 1em;
+  background: var(--qc); color: var(--qn); font-family: var(--display); font-weight: 900; font-style: normal; line-height: 1; letter-spacing: 0; overflow: visible; }
+.slot .club-mark b { font-size: 11px; }
 
 /* Big screen: a little club quad mark before the name of a pilot on a club quad. */
-.club-q { display: inline-block; width: .72em; height: .72em; margin-right: .18em; vertical-align: .04em; background: var(--accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6'%3E%3Ccircle cx='5.5' cy='5.5' r='3'/%3E%3Ccircle cx='18.5' cy='5.5' r='3'/%3E%3Ccircle cx='5.5' cy='18.5' r='3'/%3E%3Ccircle cx='18.5' cy='18.5' r='3'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6'%3E%3Ccircle cx='5.5' cy='5.5' r='3'/%3E%3Ccircle cx='18.5' cy='5.5' r='3'/%3E%3Ccircle cx='5.5' cy='18.5' r='3'/%3E%3Ccircle cx='18.5' cy='18.5' r='3'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8'/%3E%3C/svg%3E") center / contain no-repeat; }
-.pb-next .who .club-q { background: currentColor; }
+.club-q { --qc: var(--accent); --qn: #000; position: relative; display: inline-grid; place-items: center; width: .82em; height: .82em; margin-right: .2em; vertical-align: -.02em; }
+.club-q b { font-size: .5em; }
+.pb-next .who .club-q { --qc: #000; --qn: var(--accent); }
+.pb-next .who .club-q b { font-size: .5em; }
 
 /* RD console: session end. */
 .status-icons .finish-tag { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }

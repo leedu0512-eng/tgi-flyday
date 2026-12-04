@@ -637,6 +637,17 @@ export async function qrSvg(text) {
 const STOPWATCH = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="9.3" r="5.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M6 1.5h4M8 1.5v2.3M8 9.3V6.4M12.4 4.6l1.3-1.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
 
 /**
+ * The number a club quad goes by: the last number in its name ("Club 3" → 3), else its place
+ * in the club quad list (Janno 04.12.2026: the little club quad icon shows the drone's number).
+ */
+export function clubNo(state, q) {
+  const m = String(q?.name ?? '').match(/(\d+)\D*$/);
+  if (m) return m[1];
+  const i = (state?.config?.clubQuads ?? []).findIndex((c) => c.name === q?.name);
+  return i >= 0 ? String(i + 1) : '';
+}
+
+/**
  * A small stopwatch after a slot's channel when that slot is lap-timed (the first ones,
  * one per timer receiver). Faint when the timer is switched on but not connected.
  */

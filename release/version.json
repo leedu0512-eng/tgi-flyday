@@ -1,9 +1,9 @@
 {
- "version": "2026.12.01-1912",
+ "version": "2026.12.04-1833",
  "files": [
   {
    "path": "flyday.cjs",
-   "sha256": "f07005b53cc5d5fc8bdac96b64892f5461c46312b28bb115f8540486e5852c4d"
+   "sha256": "e9346f5dfba0323b490e9b74e06a8829813f6ea1ba26d0b8864600d63cff5a50"
   },
   {
    "path": "web/ar.html",
@@ -19,7 +19,7 @@
   },
   {
    "path": "web/assets/common.js",
-   "sha256": "61e0b07114dd7a1277a6e8ac591a71367ac3eb03fe21593a6c853ecd0182ad03"
+   "sha256": "0148b3a4d775f46d75d6beafa1122a8fd2b5af5198c5546b72b9b48c6bb49203"
   },
   {
    "path": "web/assets/favicon.svg",
@@ -215,7 +215,7 @@
   },
   {
    "path": "web/assets/style.css",
-   "sha256": "d1ee50a01b0bf9555d8a9e45fb0e0edb67a82487679808100060f6103a8f8b3e"
+   "sha256": "7e6876761388e68554a2ccae634cf3eea40f456c5b391327a88ae50714372f6c"
   },
   {
    "path": "web/assets/trackgen.js",
@@ -247,7 +247,7 @@
   },
   {
    "path": "web/console.html",
-   "sha256": "f8b148a5ef6fcb1dcecbee7c4f32b3bb1beaac950c02675217ead14c936a518b"
+   "sha256": "fc3cf569bdeb790f4ce68cc02f72c782aba93dc914f7459ef329e913388721b4"
   },
   {
    "path": "web/favicon.ico",
@@ -279,7 +279,7 @@
   },
   {
    "path": "web/screen.html",
-   "sha256": "e37301856943674b6f6ad46f7653f49805a60486697de5aae45037217e31395f"
+   "sha256": "bacec29166274bd0f70c13664ca80a664d1e1cc47899c4f47906716d98d11c4a"
   },
   {
    "path": "web/sim.html",

@@ -474,7 +474,7 @@ function tidy(dir, keep) {
 }
 
 // server/version.ts
-var VERSION = true ? "2026.12.01-1912" : "dev";
+var VERSION = true ? "2026.12.04-1833" : "dev";
 
 // server/types.ts
 var DEFAULT_CONFIG = {

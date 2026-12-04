@@ -39,7 +39,7 @@
 </div>
 
 <script type="module">
-import { connect, clockMs, fmt, SLOT_COLORS, esc, pilotMap, wallClock, NAME, photoUrl, meUrl, qrSvg, timerMark, faceOf, nightPrompt, tr, langSwitch, LANG } from '/assets/common.js';
+import { connect, clockMs, fmt, SLOT_COLORS, esc, pilotMap, wallClock, NAME, photoUrl, meUrl, qrSvg, timerMark, faceOf, nightPrompt, tr, langSwitch, LANG, clubNo } from '/assets/common.js';
 import { startLightMeter } from '/assets/light.js';
 
 // Spectator view: a pit board. Big planks for the heat and the clock, race plates for the
@@ -59,7 +59,7 @@ const WORD = {
 /** A little club quad mark before the name of a pilot flying one of the club's quads. */
 function clubMark(p) {
   const q = (state.config.clubQuads ?? []).find((c) => c.name.toLowerCase() === p.quad?.toLowerCase());
-  return q ? `<i class="club-q" title="Club quad ${esc(q.name)}"></i>` : '';
+  return q ? `<i class="club-q" title="Club quad ${esc(q.name)}"><b>${esc(clubNo(state, q))}</b></i>` : '';
 }
 
 function plates(heat, pm) {
